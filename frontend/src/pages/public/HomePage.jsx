@@ -12,7 +12,7 @@ export default function HomePage() {
   const [featured, setFeatured] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/properties')
+    axios.get('/api/properties')
       .then((res) => setFeatured(res.data.slice(0, 6)))
       .catch(() => setFeatured([]));
   }, []);

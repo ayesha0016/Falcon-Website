@@ -1,0 +1,12 @@
+{
+  "name": "falcon-website",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace frontend"
+  }
+}

@@ -9,7 +9,7 @@ export default function AgentsPage() {
   const [city, setCity] = useState('');
 
   useEffect(() => {
-    const url = city ? `http://localhost:5000/api/agents?city=${city}` : 'http://localhost:5000/api/agents';
+    const url = city ? `/api/agents?city=${city}` : '/api/agents';
     axios.get(url).then((res) => setAgents(res.data));
   }, [city]);
 

@@ -23,7 +23,7 @@ export default function RegisterPage() {
     e.preventDefault();
     setError('');
     try {
-      const { data } = await axios.post('http://localhost:5000/api/auth/register', { ...form, role });
+      const { data } = await axios.post('/api/auth/register', { ...form, role });
       login(data.user, data.token);
       navigate(role === 'dealer' ? '/dealer' : '/buyer');
     } catch (err) {

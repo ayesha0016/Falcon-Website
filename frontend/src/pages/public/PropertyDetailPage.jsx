@@ -23,17 +23,17 @@ export default function PropertyDetailPage() {
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
-    axios.get(`http://localhost:5000/api/properties/${id}`).then((res) => setProperty(res.data));
-    axios.post(`http://localhost:5000/api/properties/${id}/track`, { type: 'view' }).catch(() => {});
+    axios.get(`/api/properties/${id}`).then((res) => setProperty(res.data));
+    axios.post(`/api/properties/${id}/track`, { type: 'view' }).catch(() => {});
   }, [id]);
 
   // Track click + log quick lead for Call / WhatsApp / SMS
   const handleDirectContact = (method) => {
     if (!property) return;
 
-    axios.post(`http://localhost:5000/api/properties/${id}/track`, { type: 'click' }).catch(() => {});
+    axios.post(`/api/properties/${id}/track`, { type: 'click' }).catch(() => {});
 
-    axios.post('http://localhost:5000/api/inquiries', {
+    axios.post('/api/inquiries', {
       property_id: property.id,
       dealer_id: property.dealer_id,
       buyer_id: user?.id || null,
@@ -47,7 +47,7 @@ export default function PropertyDetailPage() {
 
   const sendInquiry = async (e) => {
     e.preventDefault();
-    await axios.post('http://localhost:5000/api/inquiries', {
+    await axios.post('/api/inquiries', {
       ...form,
       property_id: property.id,
       dealer_id: property.dealer_id,

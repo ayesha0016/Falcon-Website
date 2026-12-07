@@ -17,7 +17,7 @@ export default function ListingsPage() {
 
   useEffect(() => {
     setLoading(true);
-    axios.get(`http://localhost:5000/api/properties?${queryString}`)
+    axios.get(`/api/properties?${queryString}`)
       .then((res) => setProperties(res.data))
       .finally(() => setLoading(false));
   }, [queryString]);

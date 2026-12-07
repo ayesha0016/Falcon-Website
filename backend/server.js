@@ -593,4 +593,8 @@ app.patch('/api/admin/boost-requests/:id', authenticate, requireAdmin, async (re
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Falcon Consultants API (Supabase) running on port ${PORT}`));
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => console.log(`Falcon Consultants API (Supabase) running on port ${PORT}`));
+}
+
+export default app;

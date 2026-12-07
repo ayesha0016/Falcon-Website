@@ -25,7 +25,7 @@ export function AuthProvider({ children }) {
   };
 
   const authAxios = axios.create({
-    baseURL: 'http://localhost:5000/api',
+    baseURL: '/api',
     headers: token ? { Authorization: `Bearer ${token}` } : {}
   });
 
